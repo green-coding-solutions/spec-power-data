@@ -3,8 +3,12 @@ amperealtramaxm128-30,250,https://www.broadberry.com/arm-ampere-altra-rackmount-
 amperealtraq64-30,180,https://www.broadberry.com/arm-ampere-altra-rackmount-servers
 amperealtraq80-30,210,https://www.broadberry.com/arm-ampere-altra-rackmount-servers
 coreultra7255h,28,https://www.intel.com/content/www/us/en/products/sku/241751/intel-core-ultra-7-processor-255h-24m-cache-up-to-5-10-ghz/specifications.html
+epyc9976,,
 gracesuperchip,500,https://developer.nvidia.com/blog/nvidia-grace-cpu-superchip-architecture-in-depth/
 xeone-2176g,80,https://www.intel.com/content/www/us/en/products/sku/134860/intel-xeon-e2176g-processor-12m-cache-up-to-4-70-ghz/specifications.html
+xeone3-1230v6,72,https://www.intel.com/content/www/us/en/products/sku/97474/intel-xeon-processor-e31230-v6-8m-cache-3-50-ghz/specifications.html
+xeone3-1240lv5,25,https://www.intel.com/content/www/us/en/products/sku/88169/intel-xeon-processor-e31240l-v5-8m-cache-2-10-ghz/specifications.html
+xeone3-1260lv5,45,https://www.intel.com/content/www/us/en/products/sku/88175/intel-xeon-processor-e31260l-v5-8m-cache-2-90-ghz/specifications.html
 xeone5-2620,95,https://www.intel.com/content/www/us/en/products/sku/64594/intel-xeon-processor-e52620-15m-cache-2-00-ghz-7-20-gts-intel-qpi/specifications.html
 xeongold5117,105,https://www.intel.com/content/www/us/en/products/sku/122460/intel-xeon-gold-5117-processor-19-25m-cache-2-00-ghz/specifications.html
 xeongold6136,150,https://www.intel.com/content/www/us/en/products/sku/120479/intel-xeon-gold-6136-processor-24-75m-cache-3-00-ghz/specifications.html

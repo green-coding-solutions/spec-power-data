@@ -308,11 +308,14 @@ def make_l3_cache(df_original):
     df = df_original.copy()
     ## L3 Cache, as #
     df['L3CacheKB'] = None
+    gb_pat_l3=r'^\s*(?P<L3Cache>\d+)\s*gb' # remember case=False. EPYC 9996 / 9976 have 1 GB
     mb_pat_l3=r'^\s*(?P<L3Cache>\d+)\s*mb' # remember case=False
     kb_pat_l3=r'^\s*(?P<L3Cache>\d+)\s*kb' # remember case=False
+    gb_l3 = df.HW_TertiaryCache.str.extract(gb_pat_l3, flags=re.IGNORECASE).astype('float') * 1000 * 1000
     mb_l3 = df.HW_TertiaryCache.str.extract(mb_pat_l3, flags=re.IGNORECASE).astype('float') * 1000
     kb_l3 = df.HW_TertiaryCache.str.extract(kb_pat_l3, flags=re.IGNORECASE).astype('float')
-    df['L3CacheKB'] = mb_l3
+    df['L3CacheKB'] = gb_l3['L3Cache']
+    df['L3CacheKB'] = df['L3CacheKB'].fillna(mb_l3['L3Cache'])
     df['L3CacheKB'] = df['L3CacheKB'].fillna(kb_l3['L3Cache'])
 
     # Typos like 39424 MB instead of KB belong in spec_data_patches.csv
@@ -1040,7 +1043,7 @@ def main():
     df = remove_unneeded_columns(df)
 
     df = split_hardware_availabilty(df)
-    assert df.Hardware_Availability_Year.min() >= 2018, "Results older than 2018 should have been cut off in create_data_csv.py"
+    assert df.Hardware_Availability_Year.min() >= 2016, "Results older than 2016 should have been cut off in create_data_csv.py"
 
     df = create_cpu_make(df)
 

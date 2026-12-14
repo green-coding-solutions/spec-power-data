@@ -29,8 +29,8 @@ python3 data_cleaning.py
 ```
 
 - `create_data_csv.py` parses `spec-power-raw/html/` into `data/spec_data.csv`. It applies `data-updates/spec_data_patches.csv` and
-  cuts off all results with a `Hardware Availability` older than 2018. The files in `spec-power-raw/` stay untouched, so
-  the cut-off year can be changed with `MIN_HARDWARE_AVAILABILITY_YEAR`.
+  cuts off all CPUs before Skylake (see [Cut-off](#cut-off-cpus-before-skylake)). The files in `spec-power-raw/` stay untouched, so
+  the cut-off can be changed in `create_data_csv.py`.
 - `data_cleaning.py` builds `data/spec_data_cleaned_unmelted.csv` and `data/spec_data_cleaned.csv`. It gets the TDP
   from `cpu-spec-sheets/` and, for CPUs that are in no spec sheet, from `data-updates/cpu_tdp_lookup.csv`. It prints which results
   have no TDP, by year and by CPU. The results with no TDP keep an empty `TDP` column. The TDP matching from Wikipedia (`make_tdp_wikipedia`) is
@@ -41,6 +41,25 @@ python3 data_cleaning.py
   - `PowerProfile` mixes Windows power plans, Linux governors and CPU caps to `power-saver`, `balanced` or `performance`. Any cap
     (`CPUCapped`) means `power-saver`. `PowerProfileDetermined` is false if the result has no clear setting or contradicts itself and
     was assumed to be `balanced`.
+
+### Cut-off: CPUs before Skylake
+
+CPUs before Intel Skylake (2015) are too different from today's CPUs, so the training data leaves them out. SPEC results
+have no CPU generation, so `create_data_csv.py` cuts in two steps:
+
+1. Results with a `Hardware Availability` before 2016 (`MIN_HARDWARE_AVAILABILITY_YEAR`) are dropped. The first Skylake
+   servers (Xeon E3 v5) came out at the end of 2015, but no SPEC result with hardware from 2015 or older has a Skylake (or
+   newer) Intel CPU, and all AMD results before 2017 are Opterons (2007 to 2012).
+2. Haswell and Broadwell CPUs (Xeon E5 / E7 v3 and v4) were still sold with hardware from 2016 and 2017. They are dropped
+   by name (`PRE_SKYLAKE_CPU_RE`).
+
+Two results state a year that is before the launch of their CPU (Sugon with Xeon Platinum 8180: `Jan-2015`, Sugon with
+AMD EPYC 7501: `Feb-2008`). `data-updates/spec_data_patches.csv` sets them to the launch month of the CPU (2017), so they
+are kept.
+
+Of the 931 results, 530 remain: 388 are older than 2016 and 13 from 2016 and 2017 have pre-Skylake CPUs. Until December
+2026 the cut-off was the year 2018. The 34 results from 2016 and 2017 that were added then are mostly Xeon E3 v5 / v6 and
+Xeon Platinum 8176 / 8180. Their TDP is in `data-updates/cpu_tdp_lookup.csv` where `intel.tsv` (CPUs from 2018 on) has none.
 
 If the SPECpower data ever gets updated walk through `data_cleaning.py` manually from top to bottom.
 It contains asserts with hard-coded counts and asks for visual checks on the way.

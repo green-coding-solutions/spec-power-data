@@ -1,0 +1,272 @@
+
+                               SPECpower_ssj2008                               
+      Copyright (C) 2007-2026 Standard Performance Evaluation Corporation      
+
+
+Dell Inc. PowerEdge R9815 (AMD EPYC 9996, 2.55 GHz)                            
+SPECpower_ssj2008 = 46,208 overall ssj_ops/watt                                
+            Test Sponsor:  Dell Inc.                                           
+          SPEC License #:  6573                                                
+               Tested By:  Dell Inc.                                           
+           Test Location:  Round Rock, TX, USA                                 
+               Test Date:  Oct 19, 2026                                        
+             Publication:  Nov 13, 2026                                        
+   Hardware Availability:  Nov-2026                                            
+   Software Availability:  Sep-2026                                            
+             Test Method:  Single Node                                         
+           System Source:  Single Supplier                                     
+      System Designation:  Server                                              
+      Power Provisioning:  Line-powered                                        
+
+
+
+
+
+                           Benchmark Results Summary                           
+
+                 Performance                  |     Power     |  Performance 
+                                              |               |   to Power   
+                                              |               |     Ratio    
+ Target Load  |  Actual Load  |    ssj_ops    |    Average    |              
+              |               |               | Active Power  |              
+              |               |               |      (W)      |              
+------------- | ------------- | ------------- | ------------- | -------------
+         100% |         99.6% |    36,573,022 |           632 |        57,894
+          90% |         90.0% |    33,063,195 |           585 |        56,494
+          80% |         80.0% |    29,386,544 |           533 |        55,099
+          70% |         70.0% |    25,715,223 |           466 |        55,167
+          60% |         60.0% |    22,045,084 |           426 |        51,776
+          50% |         50.0% |    18,356,782 |           395 |        46,465
+          40% |         40.0% |    14,691,148 |           361 |        40,640
+          30% |         30.0% |    11,016,524 |           320 |        34,422
+          20% |         20.0% |     7,361,898 |           278 |        26,487
+          10% |         10.0% |     3,674,314 |           231 |        15,889
+                  Active Idle |             0 |           141 |             0
+                              sum of ssj_ops / sum of power = |        46,208
+
+
+
+                               System Under Test                               
+
+
+
+                                  Set: 'sut'                                   
+
+                  Set Identifier:  sut                                         
+                 Set Description:  System Under Test                           
+            # of Identical Nodes:  1                                           
+                         Comment:  PowerEdge R9815                             
+
+                                   HARDWARE                                    
+                 Hardware Vendor:  Dell Inc.                                   
+                           Model:  PowerEdge R9815 (AMD EPYC 9996, 2.55 GHz)   
+                     Form Factor:  2U                                          
+                        CPU Name:  AMD EPYC 9996                               
+             CPU Characteristics:  256 cores, 2.55 GHz, 1024 MB L3 Cache, Max  
+                                   Boost Clock up to 4.1 GHz                   
+             CPU Frequency (MHz):  2550                                        
+                  CPU(s) Enabled:  256 cores, 1 chip, 256 cores/chip           
+                Hardware Threads:  512 (2 / core)                              
+                CPU(s) Orderable:  1 chip                                      
+                   Primary Cache:  32 KB I + 48 KB D on chip per core          
+                 Secondary Cache:  1 MB I+D on chip per core                   
+                  Tertiary Cache:  1 GB I+D on chip per chip                   
+                     Other Cache:  None                                        
+              Memory Amount (GB):  512                                         
+              # and size of DIMM:  16 x 32 GB                                  
+                  Memory Details:  32GB 2Rx8 PC5-8000B-R, Slots A1-16 populated
+ Power Supply Quantity and Rating  1 x 1500                                    
+                             (W):                                              
+            Power Supply Details:  1 x 1500W Titanium Efficiency, Dell P/N:    
+                                   GRD17                                       
+                      Disk Drive:  1 x 480GB M.2 NVMe, Dell P/N: 77WDC         
+                 Disk Controller:  PCIe attached Boot Optimized Storage (BOSS) 
+                                   card, Dell P/N: NH7WD                       
+  # and type of Network Interface  1 x Broadcom BCM5719 Quad Port PCIe Ethernet
+          Cards (NICs) Installed:  NIC, Dell P/N: M2PYY                        
+  NICs Enabled in Firmware / OS /  4/4/1                                       
+                       Connected:                                              
+            Network Speed (Mbit):  1000                                        
+                        Keyboard:  None                                        
+                           Mouse:  None                                        
+                         Monitor:  None                                        
+                  Optical Drives:  No                                          
+                  Other Hardware:  None                                        
+
+                                   SOFTWARE                                    
+                Power Management:  Enabled (see SUT notes)                     
+           Operating System (OS):  Ubuntu 26.04 LTS                            
+                      OS Version:  7.0.0-38-generic                            
+                      Filesystem:  ext4                                        
+                      JVM Vendor:  Oracle Corporation                          
+                     JVM Version:  Java HotSpot(TM) 64-Bit Server VM (build    
+                                   17.0.20+7-LTS-191, mixed mode, sharing)     
+        JVM Command-line Options:  -server -Xms1500m -Xmx1500m -Xmn1300m       
+                                   -XX:+UseParallelGC -XX:SurvivorRatio=1      
+                                   -XX:ParallelGCThreads=2 -XX:+UseLargePages  
+                                   -XX:LargePageSizeInBytes=2m                 
+                                   -XX:+UseBiasedLocking -XX:UseAVX=1          
+                                   -XX:AutoBoxCacheMax=20000 -XX:+OptimizeFill 
+                                   -XX:FreqInlineSize=2500                     
+                    JVM Affinity:  for each even physicalCore { numactl        
+                                   --physcpubind = physicalCoreId,             
+                                   physicalCoreId + 1, physicalCoreId + 256,   
+                                   physicalCoreId + 257 --localalloc }         
+                   JVM Instances:  128                                         
+           JVM Initial Heap (MB):  1500                                        
+           JVM Maximum Heap (MB):  1500                                        
+                JVM Address Bits:  64                                          
+           Boot Firmware Version:  1.0.6                                       
+     Management Firmware Version:  2.00.05.10                                  
+                Workload Version:  SSJ 1.2.10                                  
+               Director Location:  Controller                                  
+                  Other Software:  none                                        
+
+
+
+                            Boot Firmware Settings                             
+
+* DRAM Refresh Delay: Performance                                              
+* DIMM Self Healing (Post Package Repair) on Uncorrectable Memory Error:       
+Disabled                                                                       
+* L2 Stream HW Prefetcher: Disabled                                            
+* NUMA Nodes Per Socket: 4                                                     
+* L3 Cache as NUMA Domain: Enabled                                             
+* System Profile: Custom                                                       
+* Turbo Boost: Disabled                                                        
+* Memory Patrol Scrub: Disabled                                                
+* Determinism Slider: Power Determinism                                        
+* Algorithm Performance Boost Disable (ApbDis): Enabled                        
+* ApbDis Fixed DF P-State: P2                                                  
+* CPPC: Enabled                                                                
+
+
+                         Management Firmware Settings                          
+
+Minimum Power (Performance per Watt Optimized)                                 
+
+
+                            System Under Test Notes                            
+
+* Each JVM instance was bound to 4 logical processors                          
+* SPECpower_ssj.props input.load_level.number_warehouses set to 512 due to a   
+known inconsistency in processor reporting with this Java version              
+* CPU governor: performance                                                    
+* tuned-adm profile: throughput-performance                                    
+* echo never > /sys/kernel/mm/transparent_hugepage/enabled                     
+* sysctl -w vm.nr_hugepages=200000                                             
+* sysctl -w vm.swappiness=1                                                    
+* snapd and fwupd services were stopped                                        
+* The system ROM used for this result contains AMD AGESA version 1510500B for  
+the AMD EPYC 9996 processor                                                    
+
+
+                               Controller System                               
+
+                                   HARDWARE                                    
+                 Hardware Vendor:  Dell Inc                                    
+                           Model:  PowerEdge R6515                             
+                 CPU Description:  AMD EPYC 7H12, 2.60 GHz                     
+              Memory amount (GB):  512                                         
+
+                                   SOFTWARE                                    
+           Operating System (OS):  Microsoft Windows Server 2022 Standard      
+                      JVM Vendor:  Oracle Corporation                          
+                     JVM Version:  OpenJDK 64-Bit Server VM (build 15.0.2+7-27,
+                                   mixed mode, sharing)                        
+                     CCS Version:  1.2.6                                       
+
+
+
+                              Measurement Devices                              
+
+                              POWER ANALYZER PWR1                              
+                 Hardware Vendor:  Yokogawa Meters and Instruments Corporation 
+                           Model:  WT310                                       
+                   Serial Number:  T13433778                                   
+                    Connectivity:  RS-232                                      
+                Input Connection:  Default                                     
+             Metrology Institute:  NIST                                        
+                   Accredited by:  Yokogawa                                    
+               Calibration Label:  T13433778                                   
+             Date of Calibration:  20-May-2026                                 
+            PTDaemon Host System:  same as CCS                                 
+                PTDaemon Host OS:  same as CCS                                 
+                PTDaemon Version:  1.11.4-5bcc369b-20260119                    
+               Setup Description:  Connected to power supply                   
+
+                           TEMPERATURE SENSOR TEMP1                            
+                 Hardware Vendor:  Digi International Inc.                     
+                           Model:  Watchport/H                                 
+                  Driver Version:  5.10.26.0                                   
+                    Connectivity:  USB                                         
+            PTDaemon Host System:  same as CCS                                 
+                PTDaemon Host OS:  same as CCS                                 
+               Setup Description:  25 mm in front of SUT main airflow intake   
+
+
+
+                                     Notes                                     
+
+None                                                                           
+
+
+                  Aggregate Electrical and Environmental Data                  
+
+Target Load |  Average   |    Minimum   
+            |   Active   |    Ambient   
+            | Power (W)  |  Temperature 
+            |            |  (Degrees C) 
+----------- | ---------- | -------------
+       100% |        632 |          20.8
+        90% |        585 |          20.8
+        80% |        533 |          20.8
+        70% |        466 |          20.8
+        60% |        426 |          20.8
+        50% |        395 |          20.8
+        40% |        361 |          20.8
+        30% |        320 |          20.8
+        20% |        278 |          20.8
+        10% |        231 |          20.8
+Active Idle |        141 |          20.8
+
+      Line Standard       |     Minimum     |  Elevation (m) 
+                          |   Temperature   |                
+                          |   (Degrees C)   |                
+------------------------- | --------------- | ---------------
+208V / 60 Hz / 1 phase /  |            20.8 |             255
+         2 wires          |                 |                
+
+See the Power/Temperature Details Report                                       
+(power_ssj2008-20261019-01590-power.txt) for additional details.               
+
+
+                          Aggregate Performance Data                           
+
+   Target Load    |    Actual Load    |                ssj_ops               
+                  |                   |      Target       |      Actual      
+----------------- | ----------------- | ----------------- | -----------------
+    Calibration 1 |                   |                   |        37,012,852
+    Calibration 2 |                   |                   |        36,758,237
+    Calibration 3 |                   |                   |        36,697,122
+                                                ssj_ops@calibrated=36,727,679
+             100% |             99.6% |        36,727,679 |        36,573,022
+              90% |             90.0% |        33,054,911 |        33,063,195
+              80% |             80.0% |        29,382,143 |        29,386,544
+              70% |             70.0% |        25,709,376 |        25,715,223
+              60% |             60.0% |        22,036,608 |        22,045,084
+              50% |             50.0% |        18,363,840 |        18,356,782
+              40% |             40.0% |        14,691,072 |        14,691,148
+              30% |             30.0% |        11,018,304 |        11,016,524
+              20% |             20.0% |         7,345,536 |         7,361,898
+              10% |             10.0% |         3,672,768 |         3,674,314
+      Active Idle |                   |                 0 |                 0
+
+See the Host Performance Report (power_ssj2008-20261019-01590.r9815.txt) for   
+additional details.                                                            
+
+
+      Copyright (C) 2007-2026 Standard Performance Evaluation Corporation      
+                      http://www.spec.org - info@spec.org                      
+         SPECpower_ssj2008 Reporter Version: [SSJ 1.2.10, May 9, 2012]         
+

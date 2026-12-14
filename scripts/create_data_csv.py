@@ -1,7 +1,13 @@
 import csv, re, os
 
-# Results with hardware that was available earlier are not part of the data
-MIN_HARDWARE_AVAILABILITY_YEAR = 2018
+# CPUs before Skylake (Intel, 2015) are too different from today's CPUs, so they are left out. The cut-off is done in two steps:
+# 1. All results with hardware from before this year are dropped. The first Skylake servers (Xeon E3 v5) came out at the end
+#    of 2015, but SPEC has no Skylake result with hardware from 2015, and all AMD results before 2017 are Opterons.
+#    Results whose stated year is before the launch of their CPU are fixed in data-updates/spec_data_patches.csv first.
+MIN_HARDWARE_AVAILABILITY_YEAR = 2016
+# 2. Intel CPUs before Skylake that were still sold with hardware from 2016 and 2017 are dropped by name
+#    (Haswell and Broadwell: Xeon E5 / E7 v3 and v4)
+PRE_SKYLAKE_CPU_RE = re.compile(r'Xeon.*\bE[57]-\d{4}\w*\s*v[34]\b', re.I)
 
 header = [
 
@@ -47,6 +53,7 @@ rows = []
 rowcount=-1
 applied_patches = 0
 cut_off_results = 0
+pre_skylake_results = 0
 
 # Sorted, because os.scandir returns the files in arbitrary order and the row order should be reproducible
 for f in sorted(os.scandir('../spec-power-raw/html/'), key=lambda entry: entry.name):
@@ -191,10 +198,14 @@ for f in sorted(os.scandir('../spec-power-raw/html/'), key=lambda entry: entry.n
             rows.pop()
             rowcount -= 1
             cut_off_results += 1
+        elif PRE_SKYLAKE_CPU_RE.search(rows[rowcount][header.index('HW_CPUName')]):
+            rows.pop()
+            rowcount -= 1
+            pre_skylake_results += 1
 
 
 assert applied_patches == len(patches), f"Only {applied_patches} of {len(patches)} patches were applied. Please check the Result_IDs."
-print(f"Kept {len(rows)} results. Cut off {cut_off_results} results with hardware older than {MIN_HARDWARE_AVAILABILITY_YEAR}. Applied {applied_patches} patches.")
+print(f"{len(rows)} results remain. Cut off {cut_off_results} results with hardware older than {MIN_HARDWARE_AVAILABILITY_YEAR} and {pre_skylake_results} newer ones with pre-Skylake CPUs. Applied {applied_patches} patches.")
 
 #print(rows)
 with open('../data/spec_data.csv', 'w', encoding='UTF8', newline='\n') as f:

@@ -19,13 +19,13 @@ scripts/
   data_cleaning.py                # builds data/spec_data_cleaned*.csv
   include/helper_functions.py     # shared helpers (columns_diff, visual_check, ...)
 data/
-  spec_data.csv                   # parser output, pipe-separated, 102 columns, only results with hardware from 2018 on
+  spec_data.csv                   # parser output, pipe-separated, 102 columns, only results with Skylake or newer CPUs (see README "Cut-off")
   spec_data_cleaned_unmelted.csv  # one row per machine
   spec_data_cleaned.csv           # one row per machine and load level; this is what cloud-energy trains on
   legacy/                         # historical backup of the three CSVs above as built in 2022 (619 machines, TDP from Wikipedia); not read by the pipeline
 spec-power-raw/
-  html/   924 x power_ssj2008-YYYYMMDD-NNNNN.html   # curated set, used by the parser
-  text/  1158 x power_ssj2008-YYYYMMDD-NNNNN.txt    # full set incl. excluded results
+  html/   931 x power_ssj2008-YYYYMMDD-NNNNN.html   # curated set, used by the parser
+  text/  1165 x power_ssj2008-YYYYMMDD-NNNNN.txt    # full set incl. excluded results
 cpu-spec-sheets/
   amd_client.csv                  # AMD client specs, 747 rows, exported from amd.com
   amd_server.csv                  # AMD server specs, 240 rows, exported from amd.com
@@ -34,9 +34,9 @@ LICENSE                           # MIT
 ```
 
 ### `spec-power-raw/` result files
-- Filenames match SPEC result IDs: `power_ssj2008-<publication-ish date>-<5-digit sequence>`. They run from `20071128-00001` to `20261006-01584` (data updated 2026-10-31).
-- `text/` is the full download: 954 Single Node + 204 Multi Node results.
-- `html/` is the **curated subset** (924 files, all Single Node). Left out are:
+- Filenames match SPEC result IDs: `power_ssj2008-<publication-ish date>-<5-digit sequence>`. They run from `20071128-00001` to `20261102-01592` (data updated 2026-12-14).
+- `text/` is the full download: 961 Single Node + 204 Multi Node results.
+- `html/` is the **curated subset** (931 files, all Single Node). Left out are:
   - all 204 **Multi Node** results, and
   - 30 Single Node results that SPEC marked **non-compliant** (no results table / no "Active Idle" row).
   `get_spec_data.sh` applies this rule automatically: keep a result only if `Test Method: Single Node` and it has an `Active Idle` row. It reproduces the original hand-curated 619-file set exactly.
@@ -64,7 +64,7 @@ Notes:
 
 ## Pipeline and its known problems
 
-`scripts/create_data_csv.py` writes `data/spec_data.csv` (pipe `|` delimited, 102 columns). It applies `data-updates/spec_data_patches.csv` and drops results with `Hardware_Availability` before `MIN_HARDWARE_AVAILABILITY_YEAR` (2018): 489 of the 924 HTML results remain. After that, `scripts/data_cleaning.py` builds `data/spec_data_cleaned*.csv`. Run both from inside `scripts/`, because they use relative paths. `data_cleaning.py` waits for Enter at its visual checks; run it with `< /dev/null` to skip them.
+`scripts/create_data_csv.py` writes `data/spec_data.csv` (pipe `|` delimited, 102 columns). It applies `data-updates/spec_data_patches.csv` and cuts off CPUs before Skylake: results with `Hardware_Availability` before `MIN_HARDWARE_AVAILABILITY_YEAR` (2016) and, by name, Haswell / Broadwell CPUs (`PRE_SKYLAKE_CPU_RE`, Xeon E5 / E7 v3 and v4). 530 of the 931 HTML results remain. Two results with a year before the launch of their CPU are fixed by a patch (see README "Cut-off"). After that, `scripts/data_cleaning.py` builds `data/spec_data_cleaned*.csv`. Run both from inside `scripts/`, because they use relative paths. `data_cleaning.py` waits for Enter at its visual checks; run it with `< /dev/null` to skip them.
 
 Things to know:
 1. The parser uses multi-line regexes tied to SPEC's HTML markup (`<td>`, `</a></td>$`, `<div class='freeForm'>`). If a row is missing or the HTML template changed, that whole group of columns is skipped. The parser then fails an assertion that every row has all fields.
